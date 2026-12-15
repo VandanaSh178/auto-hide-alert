@@ -8,10 +8,10 @@
 </head>
 <body>
 
-  <button id="showAlert">Show Alert</button>
+  <button id="showAlert" type="button" aria-controls="alertBox">Show Alert</button>
 
   <!-- alert box -->
-  <div id="alertBox" class="alert hidden">
+  <div id="alertBox" class="alert hidden" role="status" aria-live="polite" aria-hidden="true">
     ✅ Form submitted successfully!
   </div>
 
