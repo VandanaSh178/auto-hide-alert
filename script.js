@@ -1,12 +1,23 @@
 const alertBox = document.getElementById("alertBox");
 const showAlertBtn = document.getElementById("showAlert");
 
-showAlertBtn.addEventListener("click", () => {
-  // Show alert
-  alertBox.classList.remove("hidden");
+let hideTimer = null;
 
-  // Hide after 3 seconds
-  setTimeout(() => {
-    alertBox.classList.add("hidden");
-  }, 3000);
-});
+function hideAlert() {
+  alertBox.classList.add("hidden");
+  alertBox.setAttribute("aria-hidden", "true");
+  hideTimer = null;
+}
+
+function showAlert() {
+  // Restart the countdown if the alert is triggered repeatedly.
+  if (hideTimer !== null) {
+    clearTimeout(hideTimer);
+  }
+
+  alertBox.classList.remove("hidden");
+  alertBox.setAttribute("aria-hidden", "false");
+  hideTimer = setTimeout(hideAlert, 3000);
+}
+
+showAlertBtn.addEventListener("click", showAlert);
